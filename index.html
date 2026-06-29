@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ĐỘ NHẠY CHUẨN OB54 VIP</title>
-    <!-- Nhúng Font chữ hiện đại, sắc nét và dễ nhìn từ Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -159,6 +158,18 @@
             transition: opacity 0.4s ease, transform 0.4s ease;
             opacity: 0;
             transform: translateY(10px);
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* Tùy chỉnh thanh cuộn cho bảng kết quả nếu màn hình nhỏ */
+        .result-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        .result-box::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
         }
 
         .result-title {
@@ -216,6 +227,40 @@
             100% { background-position: 200% 50%; }
         }
 
+        /* CSS riêng cho phần thông số bổ sung cấu hình máy */
+        .extra-specs {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .spec-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .spec-label {
+            font-size: 11px;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .spec-value {
+            font-size: 18px;
+            font-weight: 900;
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
         .loading {
             display: none;
             margin-top: 30px;
@@ -227,14 +272,14 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 0.4; }
+            0% { opacity: 0.4; }
             50% { opacity: 1; }
+            100% { opacity: 0.4; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Đã trả lại canvas tuyết rơi cũ -->
     <canvas id="snowCanvas"></canvas>
 
     <div class="container">
@@ -279,11 +324,22 @@
                 <div class="stat-info"><span>Nút camera tự do</span> <span class="num-val" id="cameraTuDo">0</span></div>
                 <div class="progress-container"><div class="progress-bar" id="barCameraTuDo"></div></div>
             </div>
+
+            <div class="extra-specs">
+                <div class="spec-card">
+                    <div class="spec-label">Thông số DPI</div>
+                    <div class="spec-value" id="valDPI">0</div>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-label">Cỡ nút bắn</div>
+                    <div class="spec-value" id="valNutBan">0%</div>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        // --- 1. HIỆU ỨNG BÔNG TUYẾT ❄ RƠI DÀY TRỞ LẠI ---
+        // --- 1. HIỆU ỨNG BÔNG TUYẾT ❄ RƠI DÀY ---
         const canvas = document.getElementById('snowCanvas');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
@@ -383,6 +439,10 @@
                 const valScope4x   = getRandomValue(100, 180);
                 const valSungNgam  = getRandomValue(100, 180);
                 const valCamera    = getRandomValue(100, 180);
+                
+                // ĐÃ CẬP NHẬT: DPI chạy từ 500 đến 800, Nút bắn chạy từ 35 đến 55
+                const valDPI       = getRandomValue(500, 800);
+                const valNutBan    = getRandomValue(35, 55);
 
                 document.getElementById('xungQuanh').innerText = valXungQuanh;
                 document.getElementById('hongTam').innerText   = valHongTam;
@@ -390,6 +450,10 @@
                 document.getElementById('scope4x').innerText   = valScope4x;
                 document.getElementById('sungNgam').innerText  = valSungNgam;
                 document.getElementById('cameraTuDo').innerText = valCamera;
+                
+                // Hiển thị text cho DPI và nút bắn
+                document.getElementById('valDPI').innerText = valDPI;
+                document.getElementById('valNutBan').innerText = valNutBan + "%";
 
                 setTimeout(() => {
                     resultBox.style.opacity = '1';
